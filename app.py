@@ -86,11 +86,17 @@ def get_version_info():
     return commit, branch
 
 
+# Read ONCE at startup, never per request. The value must describe the code this
+# process is actually running: a deploy updates version.txt before the restart
+# finishes, and a per-request read would announce the new build while the old
+# process is still serving, so the reload lands on the old page.
+VERSION_COMMIT, VERSION_BRANCH = get_version_info()
+
+
 @app.context_processor
 def inject_version():
     """Make app_name / version_commit / version_branch available to every template."""
-    commit, branch = get_version_info()
-    return {"app_name": APP_NAME, "version_commit": commit, "version_branch": branch}
+    return {"app_name": APP_NAME, "version_commit": VERSION_COMMIT, "version_branch": VERSION_BRANCH}
 
 
 @app.route("/")
@@ -101,9 +107,11 @@ def index():
 @app.route("/api/version")
 def api_version():
     """Client polls this to detect a new deployment."""
-    commit, _ = get_version_info()
-    return jsonify({"version": commit})
+    return jsonify({"version": VERSION_COMMIT})
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=True)
+    # extra_files: restart the dev server when version.txt changes, standing in
+    # for the restart a real deploy does.
+    app.run(host="0.0.0.0", port=5001, debug=True, threaded=True,
+            extra_files=[str(APP_ROOT / "version.txt")])
