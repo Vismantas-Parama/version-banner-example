@@ -2,11 +2,12 @@
 
 Tiny Flask demo of two reusable features:
 
-1. **Console version banner** — logs `App | <commit> | <branch>` to the browser
-   console with an env-color chip (dev = orange, staging = blue, prod = purple).
-   A thin version bar also shows on non-`main` builds.
-2. **Auto-reload** — the page polls `/api/version`; when a newer commit is
-   deployed, it prompts a reload (or reloads silently if the tab is hidden).
+1. **Console version banner** - logs `<repo name> | <commit> | <branch>` to the
+   browser console with an env-color chip (dev = orange, staging = blue,
+   prod = purple). A thin version bar also shows on non-`main` builds.
+2. **Auto-reload** - the page polls `/api/version`; when a newer commit is
+   deployed, a reload bar appears directly under the top nav (or the page
+   reloads silently if the tab is hidden).
 
 ## Run
 

@@ -32,6 +32,8 @@ from flask import Flask, jsonify, render_template
 app = Flask(__name__)
 
 APP_ROOT = Path(__file__).parent
+# First chip of the console banner: the repo name, exactly as the repo is named.
+APP_NAME = "version-banner-example"
 
 
 def get_version_info():
@@ -86,9 +88,9 @@ def get_version_info():
 
 @app.context_processor
 def inject_version():
-    """Make version_commit / version_branch available to every template."""
+    """Make app_name / version_commit / version_branch available to every template."""
     commit, branch = get_version_info()
-    return {"version_commit": commit, "version_branch": branch}
+    return {"app_name": APP_NAME, "version_commit": commit, "version_branch": branch}
 
 
 @app.route("/")

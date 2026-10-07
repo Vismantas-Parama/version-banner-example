@@ -46,8 +46,16 @@
         banner.innerHTML =
             '<span>A new version of the site is available.</span>' +
             '<button onclick="location.reload()">Reload</button>';
-        const container = document.querySelector('.container');
-        (container || document.body).prepend(banner);
+        // Always directly under the top nav, in page flow. Never prepend to a
+        // content container: which one exists differs per site.
+        const anchor = document.querySelector('[data-version-anchor]') ||
+            document.querySelector('nav, header') ||
+            document.querySelector('.version-bar');
+        if (anchor) {
+            anchor.insertAdjacentElement('afterend', banner);
+        } else {
+            document.body.prepend(banner);
+        }
     }
 
     document.addEventListener('DOMContentLoaded', init);

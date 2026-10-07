@@ -30,18 +30,35 @@ code {
     z-index: 999;
 }
 
-/* FEATURE 2: "new version available" reload banner */
+.site-nav {
+    background: #111827;
+    color: white;
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+/* FEATURE 2: "new version available" reload bar. Full width, directly under
+   the nav, in page flow (pushes content down). Use the site's accent color. */
 .version-update-bar {
     background: #1e40af;
     color: white;
     padding: 8px 20px;
-    margin-bottom: 15px;
-    border-radius: 6px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 12px;
     font-size: 13px;
+    animation: version-update-in 0.3s ease;
+}
+
+@keyframes version-update-in {
+    from { opacity: 0; transform: translateY(-100%); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .version-update-bar { animation: none; }
 }
 
 .version-update-bar button {

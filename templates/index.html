@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Version Banner Example</title>
+    <!-- Without an icon link the browser asks for /favicon.ico and logs a 404 -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <!-- ?v={{ version_commit }} busts the CSS/JS cache on every new deploy -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ version_commit }}">
 </head>
@@ -18,6 +20,11 @@
     <div class="version-bar">{{ version_commit }} ({{ version_branch }})</div>
     {% endif %}
 
+    <!-- The "new version" notice is inserted directly under this nav by
+         version-check.js. On a site whose top bar is not the first <nav> or
+         <header>, mark it with data-version-anchor instead. -->
+    <nav class="site-nav">Version Banner Example</nav>
+
     <div class="container">
         <h1>Version Banner Example</h1>
         <p>Open your browser console (F12) — you'll see a color-coded banner with
@@ -26,7 +33,7 @@
            ({{ version_branch or 'n/a' }})</p>
         <p style="color:#6b7280; font-size:14px;">
            To simulate a new deploy: edit <code>version.txt</code>, save, then wait
-           up to 60s (or it checks 2s after load). A reload prompt will appear.
+           up to 60s (or it checks 2s after load). A reload bar will appear under the nav.
         </p>
     </div>
 
@@ -41,7 +48,7 @@
         document.body.dataset.versionCommit = '{{ version_commit }}';
         document.body.dataset.versionBranch = '{{ version_branch }}';
         console.log(
-            '%c App %c {{ version_commit }} %c {{ version_branch }} ',
+            '%c {{ app_name }} %c {{ version_commit }} %c {{ version_branch }} ',
             'background:#10b981; color:white; padding:2px 6px; border-radius:3px 0 0 3px;',
             'background:#6b7280; color:white; padding:2px 6px;',
             'background:{% if version_branch == "dev" %}#f97316{% elif version_branch == "staging" %}#3b82f6{% else %}#8b5cf6{% endif %}; color:white; padding:2px 6px; border-radius:0 3px 3px 0;'
