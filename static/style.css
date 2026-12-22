@@ -71,3 +71,57 @@ code {
     font-weight: 600;
     cursor: pointer;
 }
+
+/* Important deploy: centered dialog on top of the reload bar. Same colors. */
+.version-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(17, 24, 39, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.version-dialog-overlay.shown { opacity: 1; }
+
+.version-dialog {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    transform: scale(0.97);
+    transition: transform 0.3s ease;
+}
+
+.version-dialog-overlay.shown .version-dialog { transform: none; }
+
+.version-dialog h2 { margin: 0 0 10px; font-size: 18px; color: #1e40af; }
+.version-dialog p { margin: 0 0 20px; line-height: 1.5; }
+.version-dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+
+.version-dialog button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #1f2937;
+    transition: filter 0.15s ease;
+}
+
+.version-dialog .version-dialog-reload { background: #1e40af; border-color: #1e40af; color: white; }
+.version-dialog button:hover { filter: brightness(0.94); }
+.version-dialog button:focus { outline: none; }
+.version-dialog button:focus-visible { outline: 2px solid #1e40af; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .version-dialog-overlay, .version-dialog { transition: none; }
+}

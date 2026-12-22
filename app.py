@@ -46,7 +46,7 @@ def get_version_info():
     # 1. version.txt — written by CI on deploy. Format: "abc1234 (branch_name)"
     if version_file.exists():
         try:
-            content = version_file.read_text().strip()
+            content = version_file.read_text().strip().splitlines()[0]
             if " (" in content and content.endswith(")"):
                 commit = content.split(" (")[0]
                 branch = content.split(" (")[1].rstrip(")")
@@ -86,11 +86,24 @@ def get_version_info():
     return commit, branch
 
 
+def get_important_note():
+    """Return the note of an important deploy, or None. CI marks a deploy important
+    by writing a second line "important: <note>" into version.txt."""
+    try:
+        for line in (APP_ROOT / "version.txt").read_text().splitlines()[1:]:
+            if line.lower().startswith("important:"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return None
+
+
 # Read ONCE at startup, never per request. The value must describe the code this
 # process is actually running: a deploy updates version.txt before the restart
 # finishes, and a per-request read would announce the new build while the old
 # process is still serving, so the reload lands on the old page.
 VERSION_COMMIT, VERSION_BRANCH = get_version_info()
+IMPORTANT_NOTE = get_important_note()
 
 
 @app.context_processor
@@ -107,7 +120,9 @@ def index():
 @app.route("/api/version")
 def api_version():
     """Client polls this to detect a new deployment."""
-    return jsonify({"version": VERSION_COMMIT})
+    # "important" is the deploy's note (a string, possibly empty) or null: the open
+    # page shows a dialog on top of the reload bar for an important deploy.
+    return jsonify({"version": VERSION_COMMIT, "important": IMPORTANT_NOTE})
 
 
 if __name__ == "__main__":
