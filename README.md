@@ -9,9 +9,13 @@ Tiny Flask demo of two reusable features:
    deployed, a reload bar appears directly under the top nav (or the page
    reloads silently if the tab is hidden).
 
-| Console banner | Version bar (non-`main` builds) |
-|----------------|----------------------------------|
-| ![Console banner](images/console_banner.png) | ![Version bar](images/version_bar.png) |
+**Console banner**, colored by branch (dev, staging, main):
+
+![Console banner on dev, staging and main](images/console_banner.png)
+
+**Version bar** (non-`main` builds only):
+
+![Version bar](images/version_bar.png)
 
 **After a new deploy:**
 
