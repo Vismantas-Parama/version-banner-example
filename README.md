@@ -11,7 +11,7 @@ Tiny Flask demo of two reusable features:
 
 **Console banner**, colored by branch (dev, staging, main):
 
-![Console banner on dev, staging and main](images/console_banner_branches.png)
+<img src="images/console_banner_branches.png" alt="Console banner on dev, staging and main" width="600">
 
 **Version bar** (non-`main` builds only):
 
